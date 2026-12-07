@@ -1,5 +1,19 @@
+# Copyright 2026 Rajaramesh Reddy Guntakrindapalli
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 """Exposure / ledger atomicity (H2), CCM drift detection (H4), authorization-path latency (H5)."""
-import numpy as np, json, threading, time, hmac, hashlib, os
+import numpy as np, json, threading, time, hmac, hashlib, os, platform, sys
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 # ---------- H2a: exposure under split-spend escalation ----------
@@ -93,10 +107,21 @@ def latency(N=3000):
     tot = np.array(times['ed25519_verify_x2'])+np.array(times['hmac_arid_m'])+np.array(times['policy_path'])
     return {k: dict(p50_us=float(np.percentile(v, 50)), p99_us=float(np.percentile(v, 99))) for k, v in times.items()} | {'total_policy_stack': dict(p50_us=float(np.percentile(tot, 50)), p99_us=float(np.percentile(tot, 99)))}
 
+def model_latency(n=500):
+    """Single-row scoring latency of the full ARC-Pay gradient-boosted model (H5)."""
+    import fraud_sim as f
+    df, ag = f.simulate(0); X = f.features(df, ag); cols = f.BASE+f.AGENT+f.MUD+f.ICD+f.ATT+f.GRAPH
+    tr = ((df.t >= f.WARM) & (df.t < f.TEST_START) & (df.kind == 'A')).values
+    clf = f.fit(X.loc[tr], df.y.values[tr], cols, 0); ts = []
+    for r in X[cols].values[:n]:
+        t0 = time.perf_counter_ns(); clf.predict_proba(r.reshape(1, -1)); ts.append((time.perf_counter_ns()-t0)/1e3)
+    return dict(p50_us=float(np.percentile(ts, 50)), p99_us=float(np.percentile(ts, 99)))
+
 if __name__ == '__main__':
     out = {}; t = time.time()
     out['exposure'] = exposure(); print('exposure', time.time()-t, flush=True)
     out['concurrency'] = concurrency(); print('conc', time.time()-t, flush=True)
     out['ccm'] = calibrate_and_run(); print('ccm', time.time()-t, flush=True)
-    out['latency'] = latency(); print('lat', time.time()-t, flush=True)
+    out['latency'] = latency(); out['latency']['model_inference_single_row'] = model_latency(); print('lat', time.time()-t, flush=True)
+    out['environment'] = dict(python=sys.version.split()[0], platform=platform.platform(), cpu_count=os.cpu_count())
     json.dump(out, open('assurance.json', 'w'), indent=1); print(json.dumps(out, indent=1))

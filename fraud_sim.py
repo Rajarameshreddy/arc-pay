@@ -1,3 +1,17 @@
+# Copyright 2026 Rajaramesh Reddy Guntakrindapalli
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 """ARC-Pay agent-traffic simulator: fraud-detection experiment (Sections XI-B/C).
 Synthetic data only. Embeddings are synthetic stand-ins (topic vectors + Gaussian noise)."""
 import numpy as np, pandas as pd, json, sys, time, os
@@ -187,7 +201,7 @@ def run_seed(seed, novel=True):
         'ARC w/o attestation': ('A', BASE+AGENT+MUD+ICD+GRAPH),
         'ARC w/o graph': ('A', BASE+AGENT+MUD+ICD+ATT),
     }
-    out = dict(seed=seed, n_test=int(teA.sum()), n_pos_test=int(y[teA].sum()), n_pos_train=int(y[trA].sum()), systems={}, novel={})
+    out = dict(seed=seed, att_reuse=ATT_REUSE, n_test=int(teA.sum()), n_pos_test=int(y[teA].sum()), n_pos_train=int(y[trA].sum()), systems={}, novel={})
     for name, (dom, cols) in systems.items():
         tr = trH if dom == 'H' else trA
         clf = fit(X.loc[tr], y[tr], cols, seed)
@@ -207,7 +221,10 @@ def run_seed(seed, novel=True):
 
 if __name__ == '__main__':
     s0, s1 = int(sys.argv[1]), int(sys.argv[2]); fn = sys.argv[3]
+    if len(sys.argv) > 4: ATT_REUSE = float(sys.argv[4])   # optional: P(T1 attacker reuses shared merchant pool); 0.0 = sensitivity run
+    novel = not (len(sys.argv) > 4 and ATT_REUSE == 0.0)
+    print('ATT_REUSE =', ATT_REUSE, '| novel-threat test:', novel, flush=True)
     with open(fn, 'a') as f:
         for sd in range(s0, s1):
-            t = time.time(); r = run_seed(sd); r['sec'] = time.time()-t
+            t = time.time(); r = run_seed(sd, novel=novel); r['sec'] = time.time()-t
             f.write(json.dumps(r)+'\n'); f.flush(); print(sd, round(r['sec'],1), r['n_test'], r['n_pos_test'], flush=True)

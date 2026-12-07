@@ -1,0 +1,132 @@
+{
+ "exposure": {
+  "B0": {
+   "mean": 3.4992528802344123,
+   "p95": 4.846779307304145,
+   "max": 4.99929539866506
+  },
+  "B1": {
+   "mean": 2.78642896716481,
+   "p95": 4.2510999490175445,
+   "max": 4.992850479314433
+  },
+  "ARC": {
+   "mean": 0.9022554198181671,
+   "p95": 0.994299577057037,
+   "max": 0.9999924590699758
+  },
+  "arc_violations": 0,
+  "n": 5000
+ },
+ "concurrency": {
+  "non_atomic": {
+   "trials": 100,
+   "runs_over_cap": 100,
+   "max_overshoot": 8600.0,
+   "mean_overshoot": 8600.0
+  },
+  "atomic": {
+   "trials": 100,
+   "runs_over_cap": 0,
+   "max_overshoot": 0.0,
+   "mean_overshoot": 0.0
+  }
+ },
+ "ccm": {
+  "params": {
+   "volume_per_day": 20000,
+   "p0": 0.0005,
+   "shewhart_daily_threshold": 23,
+   "audit_sample": 1000,
+   "audit_threshold": 4,
+   "cusum_h": 12.0,
+   "cusum_k": 0.6011229337037348,
+   "far_target_90d": 0.05
+  },
+  "shifts": {
+   "1.5": {
+    "CUSUM (full stream, hourly)": {
+     "mttd_days": 8.230208333333334,
+     "detected_within_90d": 1.0
+    },
+    "Shewhart (full stream, daily)": {
+     "mttd_days": 25.641618497109828,
+     "detected_within_90d": 0.9515
+    },
+    "Weekly audit sample (n=1000)": {
+     "mttd_days": 44.28932863199143,
+     "detected_within_90d": 0.0925
+    }
+   },
+   "2": {
+    "CUSUM (full stream, hourly)": {
+     "mttd_days": 2.0880416666666664,
+     "detected_within_90d": 1.0
+    },
+    "Shewhart (full stream, daily)": {
+     "mttd_days": 3.668,
+     "detected_within_90d": 1.0
+    },
+    "Weekly audit sample (n=1000)": {
+     "mttd_days": 44.67751314829494,
+     "detected_within_90d": 0.1985
+    }
+   },
+   "4": {
+    "CUSUM (full stream, hourly)": {
+     "mttd_days": 0.5152916666666667,
+     "detected_within_90d": 1.0
+    },
+    "Shewhart (full stream, daily)": {
+     "mttd_days": 1.0015,
+     "detected_within_90d": 1.0
+    },
+    "Weekly audit sample (n=1000)": {
+     "mttd_days": 31.311750715052806,
+     "detected_within_90d": 0.8695
+    }
+   },
+   "10": {
+    "CUSUM (full stream, hourly)": {
+     "mttd_days": 0.16929166666666667,
+     "detected_within_90d": 1.0
+    },
+    "Shewhart (full stream, daily)": {
+     "mttd_days": 1.0,
+     "detected_within_90d": 1.0
+    },
+    "Weekly audit sample (n=1000)": {
+     "mttd_days": 6.227094155303419,
+     "detected_within_90d": 1.0
+    }
+   }
+  }
+ },
+ "latency": {
+  "policy_path": {
+   "p50_us": 2.7,
+   "p99_us": 9.600999999999976
+  },
+  "ed25519_verify_x2": {
+   "p50_us": 369.5,
+   "p99_us": 542.2209999999995
+  },
+  "hmac_arid_m": {
+   "p50_us": 9.1,
+   "p99_us": 24.7
+  },
+  "total_policy_stack": {
+   "p50_us": 381.3,
+   "p99_us": 576.0139999999996
+  },
+  "model_inference_single_row": {
+   "p50_us": 12452.75,
+   "p99_us": 13668.616
+  }
+ },
+ "environment": {
+  "python": "3.11.5",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu_count": 12
+ }
+}

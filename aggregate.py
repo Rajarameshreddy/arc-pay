@@ -1,3 +1,17 @@
+# Copyright 2026 Rajaramesh Reddy Guntakrindapalli
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 import json, numpy as np
 rng = np.random.default_rng(0)
 def ci(v, B=5000):
@@ -5,6 +19,8 @@ def ci(v, B=5000):
     return m, np.percentile(bs, 2.5), np.percentile(bs, 97.5)
 def fmt(t, d=3): return f"{t[0]:.{d}f} [{t[1]:.{d}f}, {t[2]:.{d}f}]"
 R = [json.loads(l) for l in open('fraud_main.jsonl')]; S = [json.loads(l) for l in open('fraud_sens.jsonl')]
+assert all(r.get('att_reuse', 0.8) == 0.8 for r in R), 'fraud_main.jsonl must be generated with ATT_REUSE=0.8 (default)'
+assert all(r.get('att_reuse', None) == 0.0 for r in S), 'fraud_sens.jsonl must be generated with ATT_REUSE=0.0: run  python3 fraud_sim.py 100 112 fraud_sens.jsonl 0.0'
 out = {}
 print('seeds', len(R), 'mean test txns', np.mean([r['n_test'] for r in R]), 'mean test positives', np.mean([r['n_pos_test'] for r in R]), 'prevalence', np.mean([r['n_pos_test']/r['n_test'] for r in R]))
 systems = list(R[0]['systems'])
