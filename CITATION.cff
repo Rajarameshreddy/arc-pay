@@ -4,6 +4,7 @@ type: software
 title: "ARC-Pay: Autonomous Purchasing Agents with Guardrails and Continuous Compliance"
 version: "1.0.0"
 date-released: "2026-12-06"
+doi: "10.5281/zenodo.24911860"
 url: "https://github.com/rajarameshreddy/arc-pay"
 repository-code: "https://github.com/rajarameshreddy/arc-pay"
 license: Apache-2.0
