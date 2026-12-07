@@ -2,6 +2,8 @@
 
 Open-source simulator for ARC-Pay, a framework for safe autonomous AI purchasing agents: customer-signed spending mandates, unique agent reference IDs, human-vs-agent transaction flags, reward-aware multi-card selection, fraud detection, and continuous compliance monitoring. Synthetic data only.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24911860.svg)](https://doi.org/10.5281/zenodo.24911860)
+
 # ARC-Pay Agent-Traffic Simulator
 
 This repository contains the synthetic-data simulator for **"Autonomous Purchasing Agents with Guardrails and Continuous Compliance."** It evaluates ARC-Pay mechanisms for:
@@ -89,6 +91,22 @@ Each JSON Lines file contains one JSON object per seed. `aggregate_output.txt` i
 - Runtime and results may vary by operating system, CPU, and solver version.
 - Latency values are prototype measurements and should not be interpreted as production guarantees.
 - The source includes copyright and Apache 2.0 license headers.
+
+## Citation
+
+If you use this simulation code or benchmark data, please cite the archived software release:
+
+```bibtex
+@software{guntakrindapalli_2026_24911860,
+  author       = {Guntakrindapalli, Rajaramesh Reddy},
+  title        = {ARC-Pay: Autonomous Purchasing Agents with Guardrails and Continuous Compliance},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.24911860},
+  url          = {[https://doi.org/10.5281/zenodo.24911860](https://doi.org/10.5281/zenodo.24911860)}
+}
+```
 
 ## License
 
