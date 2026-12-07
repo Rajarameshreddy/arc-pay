@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark code in your research, please cite it as below."
+type: software
+title: "ARC-Pay: Autonomous Purchasing Agents with Guardrails and Continuous Compliance"
+version: "1.0.0"
+date-released: "2026-12-06"
+url: "https://github.com/rajarameshreddy/arc-pay"
+repository-code: "https://github.com/rajarameshreddy/arc-pay"
+license: Apache-2.0
+authors:
+  - family-names: "Guntakrindapalli"
+    given-names: "Rajaramesh Reddy"
+    orcid: "https://orcid.org/0009-0005-6430-8420"
+    email: "g.rajarameshreddy@gmail.com"
+    affiliation: "University of the Cumberlands"
+abstract: >-
+  Simulation and evaluation codebase for ARC-Pay (Agent Reference, Control, and
+  Compliance for Payments), a layered framework for autonomous purchasing agents
+  providing merchant-scoped Agent Reference Identifiers (ARIDs), wallet-level
+  delegation mandates, reward-aware card selection subordinate to safety,
+  Initiator Class Codes (ICC), dual-sided fraud detection with Intent-Cart
+  Divergence and entity-graph signals, and continuous control monitoring (CCM).
+  All experiments use synthetic traffic and require validation on production data.
+keywords:
+  - agentic commerce
+  - autonomous purchasing agents
+  - payment guardrails
+  - fraud detection
+  - continuous compliance
+  - simulation benchmark
+preferred-citation:
+  type: article
+  title: "Autonomous Purchasing Agents with Guardrails and Continuous Compliance: A Mandate-Bound, Identity-Traceable Framework for Agentic Card Transactions"
+  authors:
+    - family-names: "Guntakrindapalli"
+      given-names: "Rajaramesh Reddy"
+      orcid: "https://orcid.org/0009-0005-6430-8420"
+      email: "g.rajarameshreddy@gmail.com"
+      affiliation: "University of the Cumberlands"
+  year: 2026
